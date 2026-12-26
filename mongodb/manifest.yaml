@@ -12,10 +12,10 @@ spec:
   replicas: 1
   selector:
   # these labels are used to select pods
-  matchLabels:
-    purpose: roboshop
-    component: mongodb
-    tier: db
+    matchLabels:
+      purpose: roboshop
+      component: mongodb
+      tier: db
   # pod defination 
   template:
     metadata:
@@ -24,6 +24,6 @@ spec:
         component: mongodb
         tier: db
     spec:
-      container:
-      - name: nginx
+      containers:
+      - name: mongodb
         image:  gangireddysr/mongodb:v1
