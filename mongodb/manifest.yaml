@@ -1,22 +1,23 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mongodb
   namespace: roboshop
-  # these are replica set labels
+  # Deployment labels
   labels:
     purpose: roboshop
     component: mongodb
     tier: db
-spec:  
+spec:
   replicas: 1
   selector:
-  # these labels are used to select pods
+    # These labels are used to select pods
     matchLabels:
       purpose: roboshop
       component: mongodb
       tier: db
-  # pod defination 
+  # Pod definition
   template:
     metadata:
       labels:
@@ -26,4 +27,4 @@ spec:
     spec:
       containers:
       - name: mongodb
-        image:  gangireddysr/mongodb:v1
+        image: gangireddysr/mongodb:v1
