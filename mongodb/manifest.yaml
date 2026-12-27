@@ -49,10 +49,11 @@ metadata:
   namespace: roboshop 
 spec: 
   selector:
-    project: roboshop
+    purpose: roboshop
     component: mongodb
     tier: db
   ports: 
   - protocol: TCP
     port: 27017 #service port
     targetPort: 27017 #continer port
+  type: ClusterIP
