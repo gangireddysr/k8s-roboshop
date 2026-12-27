@@ -28,3 +28,14 @@ spec:
       containers:
       - name: mongodb
         image: gangireddysr/mongodb:v1
+        readinessProbe:
+          tcpSocket:
+            port: 27107
+          intial DelaySeconds: 10
+          periodSeconds: 10
+        livenessProbe:
+          tcpSocket:
+            port: 27107
+          initialDelaySeconds: 5
+          periodSeconds: 5   
+
