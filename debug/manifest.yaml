@@ -9,5 +9,5 @@ metadata:
 spec:
   containers:
   - name: debug
-    image: gangireddysr/debug v1 .
+    image: gangireddysr/debug:v1
  
