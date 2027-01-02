@@ -49,11 +49,13 @@ spec:
           failureThreshold: 60
 
         livenessProbe:
-          tcpSocket:
-            port: 3306
-          periodSeconds: 10
-          timeoutSeconds: 5
-          failureThreshold: 3
+          startupProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 60
 
         readinessProbe:
           tcpSocket:
