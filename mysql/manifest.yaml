@@ -27,30 +27,40 @@ spec:
         image: gangireddysr/mysql:v2
         imagePullPolicy: Always
 
-        # Allow sufficient time for database initialization
-        startupProbe:
-          tcpSocket:
-            port: 3306
-          initialDelaySeconds: 10
-          periodSeconds: 10
-          timeoutSeconds: 5
-          failureThreshold: 60
+        # # Allow sufficient time for database initialization
+        # startupProbe:
+        #   tcpSocket:
+        #     port: 3306
+        #   initialDelaySeconds: 10
+        #   periodSeconds: 10
+        #   timeoutSeconds: 5
+        #   failureThreshold: 60
 
-        # Monitor MySQL container health
-        livenessProbe:
-          tcpSocket:
-            port: 3306
-          periodSeconds: 10
-          timeoutSeconds: 5
-          failureThreshold: 3
+        # # Monitor MySQL container health
+        # livenessProbe:
+        #   tcpSocket:
+        #     port: 3306
+        #   periodSeconds: 10
+        #   timeoutSeconds: 5
+        #   failureThreshold: 3
 
-        # Check whether MySQL is ready to receive traffic
-        readinessProbe:
-          tcpSocket:
-            port: 3306
-          periodSeconds: 5
-          timeoutSeconds: 5
-          failureThreshold: 3
+        # # Check whether MySQL is ready to receive traffic
+        # readinessProbe:
+        #   tcpSocket:
+        #     port: 3306
+        #   periodSeconds: 5
+        #   timeoutSeconds: 5
+        #   failureThreshold: 3
+        volumesMounts:
+        - name: mysql-config
+          mountPath: /etc/mysql/conf.d/my.conf
+          subPath: my.cnf
+        
+      volumes:
+        - name: mysql-config
+          configMap:
+            name: mysql
+
 
 ---
 
