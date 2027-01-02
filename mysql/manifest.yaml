@@ -4,7 +4,6 @@ kind: Deployment
 metadata:
   name: mysql
   namespace: roboshop
-  # Deployment labels
   labels:
     purpose: roboshop
     component: mysql
@@ -12,12 +11,10 @@ metadata:
 spec:
   replicas: 1
   selector:
-    # These labels are used to select pods
     matchLabels:
       purpose: roboshop
       component: mysql
       tier: db
-  # Pod definition
   template:
     metadata:
       labels:
@@ -29,17 +26,8 @@ spec:
       - name: mysql
         image: gangireddysr/mysql:v2
         imagePullPolicy: Always
-        # readinessProbe:
-        #   tcpSocket:
-        #     port: 3306
-        #   initialDelaySeconds: 10
-        #   periodSeconds: 10
-        # livenessProbe:
-        #   tcpSocket:
-        #     port: 3306
-        #   initialDelaySeconds: 20
-        #   periodSeconds: 5   
 
+        # Allow sufficient time for database initialization
         startupProbe:
           tcpSocket:
             port: 3306
@@ -48,35 +36,36 @@ spec:
           timeoutSeconds: 5
           failureThreshold: 60
 
+        # Monitor MySQL container health
         livenessProbe:
-          startupProbe:
-            tcpSocket:
-              port: 3306
-            initialDelaySeconds: 10
-            periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 60
+          tcpSocket:
+            port: 3306
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
 
+        # Check whether MySQL is ready to receive traffic
         readinessProbe:
           tcpSocket:
             port: 3306
           periodSeconds: 5
           timeoutSeconds: 5
           failureThreshold: 3
+
 ---
 
 apiVersion: v1
 kind: Service
-metadata: 
+metadata:
   name: mysql
-  namespace: roboshop 
-spec: 
+  namespace: roboshop
+spec:
   selector:
     purpose: roboshop
     component: mysql
     tier: db
-  ports: 
+  ports:
   - protocol: TCP
-    port: 3306 #service port
-    targetPort: 3306 #continer port
+    port: 3306
+    targetPort: 3306
   type: ClusterIP
