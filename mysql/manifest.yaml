@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
       - name: mysql
-        image: gangireddysr/mysql:v1
+        image: gangireddysr/mysql:v2
         imagePullPolicy: Always
         readinessProbe:
           tcpSocket:
